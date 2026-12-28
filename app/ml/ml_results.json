@@ -1,0 +1,301 @@
+{
+  "created": "2026-12-02 23:22:44",
+  "target": "log10(MIC µg/ml) for (peptide, organism)",
+  "features": [
+    "length",
+    "molecular_weight",
+    "net_charge",
+    "isoelectric_point",
+    "gravy",
+    "boman",
+    "hydrophobic_moment",
+    "aromatic_count",
+    "n_records",
+    "n_orgs",
+    "km3_LKK",
+    "km3_LLK",
+    "km3_RRR",
+    "km3_KKL",
+    "km3_KLL",
+    "km3_PRP",
+    "km3_RRW",
+    "km3_KKK",
+    "km3_WRR",
+    "km3_KKI",
+    "km3_RWW",
+    "km3_XXX",
+    "km3_RWR",
+    "km3_LKL",
+    "km3_WWW",
+    "km3_WRW",
+    "km3_RPR",
+    "km3_AKK",
+    "km3_WWR",
+    "km3_KLK",
+    "km3_IKK",
+    "km3_KKF",
+    "km3_RPP",
+    "km3_LLL",
+    "km3_WKK",
+    "km3_FKK",
+    "km3_LAK",
+    "km3_KWK",
+    "km3_KKV",
+    "km3_RRI",
+    "km3_KKW",
+    "km3_GLL",
+    "km3_KIL",
+    "km3_LRR",
+    "km3_KRI",
+    "km3_PPR",
+    "km3_LRK",
+    "km3_RIR",
+    "km3_KKA",
+    "km3_KAL",
+    "org_EC",
+    "org_PA",
+    "org_SA",
+    "org_NTM",
+    "org_MTB",
+    "org_HC",
+    "bounded"
+  ],
+  "top3mer": [
+    "LKK",
+    "LLK",
+    "RRR",
+    "KKL",
+    "KLL",
+    "PRP",
+    "RRW",
+    "KKK",
+    "WRR",
+    "KKI",
+    "RWW",
+    "XXX",
+    "RWR",
+    "LKL",
+    "WWW",
+    "WRW",
+    "RPR",
+    "AKK",
+    "WWR",
+    "KLK",
+    "IKK",
+    "KKF",
+    "RPP",
+    "LLL",
+    "WKK",
+    "FKK",
+    "LAK",
+    "KWK",
+    "KKV",
+    "RRI",
+    "KKW",
+    "GLL",
+    "KIL",
+    "LRR",
+    "KRI",
+    "PPR",
+    "LRK",
+    "RIR",
+    "KKA",
+    "KAL"
+  ],
+  "n_pairs": 77962,
+  "n_features": 57,
+  "orgs_train": [
+    "EC",
+    "PA",
+    "SA"
+  ],
+  "orgs_holdout": [
+    "NTM",
+    "MTB"
+  ],
+  "active_threshold_ugml": 16.0,
+  "evals": [
+    {
+      "label": "train",
+      "n": 75987,
+      "rmse_log10": 0.49049464880513716,
+      "mae_log10": 0.34535377109515575,
+      "r2": 0.5862917207835614,
+      "rmse_fold_x": 3.093817194496025,
+      "mae_fold_x": 2.214898204562678
+    },
+    {
+      "label": "val(5mer-heldout)",
+      "n": 490,
+      "rmse_log10": 0.6284325950362663,
+      "mae_log10": 0.47157395280490605,
+      "r2": 0.39809566959291953,
+      "rmse_fold_x": 4.250427326451259,
+      "mae_fold_x": 2.9619242867005973
+    },
+    {
+      "label": "heldout(NTM+MTB)",
+      "n": 1485,
+      "rmse_log10": 0.7997102790389601,
+      "mae_log10": 0.5872830185632344,
+      "r2": 0.23761173209501874,
+      "rmse_fold_x": 6.3053656868111885,
+      "mae_fold_x": 3.866188445518215
+    },
+    {
+      "top_n": 50,
+      "active_in_topn": 37,
+      "active_base_rate": 0.3816326530612245
+    },
+    {
+      "top_n": 50,
+      "active_in_topn": 36,
+      "active_base_rate": 0.4727272727272727
+    }
+  ],
+  "shap_top20": [
+    [
+      "bounded",
+      0.3013
+    ],
+    [
+      "net_charge",
+      0.1148
+    ],
+    [
+      "n_records",
+      0.0798
+    ],
+    [
+      "molecular_weight",
+      0.0363
+    ],
+    [
+      "isoelectric_point",
+      0.0355
+    ],
+    [
+      "n_orgs",
+      0.0265
+    ],
+    [
+      "org_EC",
+      0.0262
+    ],
+    [
+      "hydrophobic_moment",
+      0.0234
+    ],
+    [
+      "boman",
+      0.0221
+    ],
+    [
+      "gravy",
+      0.0218
+    ],
+    [
+      "length",
+      0.0215
+    ],
+    [
+      "org_SA",
+      0.0208
+    ],
+    [
+      "org_PA",
+      0.0151
+    ],
+    [
+      "aromatic_count",
+      0.0141
+    ],
+    [
+      "km3_XXX",
+      0.0088
+    ],
+    [
+      "km3_KKL",
+      0.0049
+    ],
+    [
+      "km3_RRR",
+      0.0049
+    ],
+    [
+      "km3_RPP",
+      0.0043
+    ],
+    [
+      "km3_WKK",
+      0.0043
+    ],
+    [
+      "km3_KLK",
+      0.0041
+    ]
+  ],
+  "shap_top_kmer": [
+    [
+      "km3_XXX",
+      0.0088
+    ],
+    [
+      "km3_KKL",
+      0.0049
+    ],
+    [
+      "km3_RRR",
+      0.0049
+    ],
+    [
+      "km3_RPP",
+      0.0043
+    ],
+    [
+      "km3_WKK",
+      0.0043
+    ],
+    [
+      "km3_KLK",
+      0.0041
+    ],
+    [
+      "km3_AKK",
+      0.0038
+    ],
+    [
+      "km3_LRK",
+      0.0035
+    ],
+    [
+      "km3_KKI",
+      0.0034
+    ],
+    [
+      "km3_LKK",
+      0.0032
+    ],
+    [
+      "km3_KKA",
+      0.0032
+    ],
+    [
+      "km3_RWR",
+      0.0028
+    ],
+    [
+      "km3_KRI",
+      0.0028
+    ],
+    [
+      "km3_LLK",
+      0.0028
+    ],
+    [
+      "km3_KKV",
+      0.0027
+    ]
+  ],
+  "seed": 20261202
+}

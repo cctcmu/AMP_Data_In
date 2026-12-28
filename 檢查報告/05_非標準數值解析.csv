@@ -1,0 +1,84 @@
+﻿bridge_rid,現行rid,src_tag,series_id,data_id,活性值原文,類型,比較原文,DB comparison,DB cmp_norm,解析 value_num,解析 value_min,解析 value_max,value_extra,是否在現行DB
+2769,1833,1_Escherichia_coli_MBC.csv,EC-015998,DBAASPS_22688,16=128,特殊寫法：範圍含比較符,=,=,=,16.0,16,,,是
+2770,1834,1_Escherichia_coli_MBC.csv,EC-016001,DBAASPS_22722,32->128,特殊寫法：箭頭範圍,=,=,=,32.0,32,,,是
+4398,2885,1_Escherichia_coli_MBC.csv,EC-034965,DBAASPS_22672,16->32,特殊寫法：箭頭範圍,=,=,=,16.0,16,,,是
+12385,7554,1_Escherichia_coli_MIC.csv,EC-008755,DBAASPR_12229,"18,75",特殊寫法：逗號小數/小數含空格,=,=,=,18.0,18,,,是
+18676,10998,1_Escherichia_coli_MIC.csv,EC-016000,DBAASPS_22722,32->128,特殊寫法：箭頭範圍,=,=,=,32.0,32,,,是
+22423,13228,1_Escherichia_coli_MIC.csv,EC-020362,DBAASPS_17438,16->32,特殊寫法：箭頭範圍,=,=,=,16.0,16,,,是
+28342,16808,1_Escherichia_coli_MIC.csv,EC-027877,DBAASPS_3666,100<,特殊寫法：數字後置比較符,=,=,=,100.0,100,,,是
+33778,20187,1_Escherichia_coli_MIC.csv,EC-034370,DBAASPS_22554,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+38229,23035,1_Escherichia_coli_MIC.csv,EC-039726,DBAASPS_17591,40->50,特殊寫法：箭頭範圍,=,=,=,40.0,40,,,是
+38768,23370,1_Escherichia_coli_MIC.csv,EC-040311,DBAASPS_5248,1->64,特殊寫法：箭頭範圍,=,=,=,1.0,1,,,是
+44732,27221,1_Escherichia_coli_MIC.csv,EC-047589,DBAASPS_22553,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+45007,27366,1_Escherichia_coli_MIC.csv,EC-047884,DBAASPS_7676,32->128,特殊寫法：箭頭範圍,=,=,=,32.0,32,,,是
+45016,27369,1_Escherichia_coli_MIC.csv,EC-047893,DBAASPS_7680,32->128,特殊寫法：箭頭範圍,=,=,=,32.0,32,,,是
+51002,32075,1_Escherichia_coli_MIC90.csv,EC-000001,DRAMP18092,0.01X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.01,0.01,,,是
+51003,32076,1_Escherichia_coli_MIC90.csv,EC-000002,DRAMP18092,0.1X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.1,0.1,,,是
+51004,32077,1_Escherichia_coli_MIC90.csv,EC-000003,DRAMP18092,0.71X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.71,0.71,,,是
+51005,32078,1_Escherichia_coli_MIC90.csv,EC-000004,DRAMP18092,0.06X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.06,0.06,,,是
+51006,32079,1_Escherichia_coli_MIC90.csv,EC-000005,DRAMP18094,0.003X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.003,0.003,,,是
+51007,32080,1_Escherichia_coli_MIC90.csv,EC-000006,DRAMP18094,0.25X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.25,0.25,,,是
+51008,32081,1_Escherichia_coli_MIC90.csv,EC-000007,DRAMP18094,0.08X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.08,0.08,,,是
+51009,32082,1_Escherichia_coli_MIC90.csv,EC-000008,DRAMP18094,0.08X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.08,0.08,,,是
+51010,32083,1_Escherichia_coli_MIC90.csv,EC-000009,DRAMP18095,0.08X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.08,0.08,,,是
+51011,32084,1_Escherichia_coli_MIC90.csv,EC-000010,DRAMP18095,0.08X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.08,0.08,,,是
+51012,32085,1_Escherichia_coli_MIC90.csv,EC-000011,DRAMP18095,0.1X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.1,0.1,,,是
+51013,32086,1_Escherichia_coli_MIC90.csv,EC-000012,DRAMP18096,0.7X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.7,0.7,,,是
+51014,32087,1_Escherichia_coli_MIC90.csv,EC-000013,DRAMP18096,0.4X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.4,0.4,,,是
+51015,32088,1_Escherichia_coli_MIC90.csv,EC-000014,DRAMP18096,1X10-6,特殊寫法：科學記法(X10-n),=,=,=,1.0,1,,,是
+52046,32784,2_Pseudomonas_aeruginosa_MBC.csv,PA-003304,DBAASPS_16631,49->=99,特殊寫法：箭頭範圍,=,=,=,49.0,49,,,是
+52570,33142,2_Pseudomonas_aeruginosa_MBC.csv,PA-010200,DBAASPS_16632,39->=78,特殊寫法：箭頭範圍,=,=,=,39.0,39,,,是
+52611,33165,2_Pseudomonas_aeruginosa_MBC.csv,PA-010490,DBAASPR_25713,8->32,特殊寫法：箭頭範圍,=,=,=,8.0,8,,,是
+54068,34055,2_Pseudomonas_aeruginosa_MBC.csv,PA-026548,DBAASPS_10107,50->=100,特殊寫法：箭頭範圍,=,=,=,50.0,50,,,是
+63008,39289,2_Pseudomonas_aeruginosa_MIC.csv,PA-010199,DBAASPS_16632,20->=78,特殊寫法：箭頭範圍,=,=,=,20.0,20,,,是
+68401,42489,2_Pseudomonas_aeruginosa_MIC.csv,PA-016986,DBAASPS_12362,25->50,特殊寫法：箭頭範圍,=,=,=,25.0,25,,,是
+68614,42638,2_Pseudomonas_aeruginosa_MIC.csv,PA-017238,DBAASPS_3666,100<,特殊寫法：數字後置比較符,=,=,=,100.0,100,,,是
+74231,46015,2_Pseudomonas_aeruginosa_MIC.csv,PA-023850,DBAASPS_14174,"16,0",特殊寫法：逗號小數/小數含空格,=,=,=,16.0,16,,,是
+75944,47016,2_Pseudomonas_aeruginosa_MIC.csv,PA-025832,DBAASPS_5248,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+79254,49194,2_Pseudomonas_aeruginosa_MIC.csv,PA-030007,DBAASPS_7109,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+83513,52554,2_Pseudomonas_aeruginosa_MIC.csv,PA-034776,DBAASPS_11338,8 - =>16,特殊寫法：範圍含比較符,=,=,=,8.0,8,,,是
+83519,52560,2_Pseudomonas_aeruginosa_MIC.csv,PA-034785,DBAASPS_11349,8 - =>16,特殊寫法：範圍含比較符,=,=,=,8.0,8,,,是
+83870,52895,2_Pseudomonas_aeruginosa_MIC90.csv,PA-000001,DRAMP18092,0.03X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.03,0.03,,,是
+83871,52896,2_Pseudomonas_aeruginosa_MIC90.csv,PA-000002,DRAMP18094,0.01X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.01,0.01,,,是
+83872,52897,2_Pseudomonas_aeruginosa_MIC90.csv,PA-000003,DRAMP18095,0.03X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.03,0.03,,,是
+83873,52898,2_Pseudomonas_aeruginosa_MIC90.csv,PA-000004,DRAMP18096,0.5X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.5,0.5,,,是
+85201,53813,3_Staphylococcus_aureus_MBC.csv,SA-004272,DBAASPS_22667,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+87052,55041,3_Staphylococcus_aureus_MBC.csv,SA-022804,DBAASPS_22386,128->256,特殊寫法：箭頭範圍,=,=,=,128.0,128,,,是
+87694,55467,3_Staphylococcus_aureus_MBC.csv,SA-028375,DBAASPS_12362,25->50,特殊寫法：箭頭範圍,=,=,=,25.0,25,,,是
+88275,55849,3_Staphylococcus_aureus_MBC.csv,SA-036563,DBAASPS_22668,64->128,特殊寫法：箭頭範圍,=,=,=,64.0,64,,,是
+88317,55874,3_Staphylococcus_aureus_MBC.csv,SA-037096,DBAASPS_22697,32->64,特殊寫法：箭頭範圍,=,=,=,32.0,32,,,是
+105083,65494,3_Staphylococcus_aureus_MIC.csv,SA-019618,DBAASPS_10395,100->100,特殊寫法：箭頭範圍,=,=,=,100.0,100,,,是
+112410,70061,3_Staphylococcus_aureus_MIC.csv,SA-028730,DBAASPS_3666,100<,特殊寫法：數字後置比較符,=,=,=,100.0,100,,,是
+112981,70411,3_Staphylococcus_aureus_MIC.csv,SA-029404,DBAASPR_1430,1->32,特殊寫法：箭頭範圍,=,=,=,1.0,1,,,是
+123938,77564,3_Staphylococcus_aureus_MIC.csv,SA-042630,DBAASPS_773,13. 8,特殊寫法：逗號小數/小數含空格,=,=,=,13.0,13,,,是
+133669,84513,3_Staphylococcus_aureus_MIC.csv,SA-054100,DBAASPS_25373,"1,9",特殊寫法：逗號小數/小數含空格,=,=,=,1.0,1,,,是
+134898,85649,3_Staphylococcus_aureus_MIC.csv,SA-055460,DBAASPS_24499,0.3125-<0.0625,特殊寫法：範圍含比較符,=,=,=,0.3125,0.3125,,,是
+135075,85826,3_Staphylococcus_aureus_MIC.csv,SA-055666,DBAASPS_24507,0.3125-<0.0625,特殊寫法：範圍含比較符,=,=,=,0.3125,0.3125,,,是
+135366,86111,3_Staphylococcus_aureus_MIC50.csv,SA-036190,DBAASPR_5278,0.59->4.5,特殊寫法：箭頭範圍,=,=,=,0.59,0.59,,,是
+135450,86194,3_Staphylococcus_aureus_MIC90.csv,SA-000001,DRAMP18092,0.25X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.25,0.25,,,是
+135451,86195,3_Staphylococcus_aureus_MIC90.csv,SA-000002,DRAMP18092,0.16X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.16,0.16,,,是
+135452,86196,3_Staphylococcus_aureus_MIC90.csv,SA-000003,DRAMP18094,0.35X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.35,0.35,,,是
+135453,86197,3_Staphylococcus_aureus_MIC90.csv,SA-000004,DRAMP18094,0.4X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.4,0.4,,,是
+135454,86198,3_Staphylococcus_aureus_MIC90.csv,SA-000005,DRAMP18095,0.07X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.07,0.07,,,是
+135455,86199,3_Staphylococcus_aureus_MIC90.csv,SA-000006,DRAMP18095,0.06X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.06,0.06,,,是
+135456,86200,3_Staphylococcus_aureus_MIC90.csv,SA-000007,DRAMP18095,0.16X10-6,特殊寫法：科學記法(X10-n),=,=,=,0.16,0.16,,,是
+135457,86201,3_Staphylococcus_aureus_MIC90.csv,SA-000008,DRAMP18095,3.2X10-6,特殊寫法：科學記法(X10-n),=,=,=,3.2,3.2,,,是
+135458,86202,3_Staphylococcus_aureus_MIC90.csv,SA-000009,DRAMP18096,1.6X10-6,特殊寫法：科學記法(X10-n),=,=,=,1.6,1.6,,,是
+135751,86453,4_NTM_non_tuberculous_mycobacteria_MBC.csv,NTM-000800,DBAASPR_19989,0.125->0.25,特殊寫法：箭頭範圍,>,>,>,0.125,0.125,,,是
+138233,88436,HC_溶血.csv,,DBAASPS_628,400<,特殊寫法：數字後置比較符,=,=,=,400.0,400,,,是
+138589,88792,HC_溶血.csv,,DBAASPR_1098,up to 34,特殊寫法：up to 寫法,=,=,=,34.0,34,,,是
+139454,89657,HC_溶血.csv,,DBAASPS_2869,400<,特殊寫法：數字後置比較符,=,=,=,400.0,400,,,是
+139460,89663,HC_溶血.csv,,DBAASPS_2876,400<,特殊寫法：數字後置比較符,=,=,=,400.0,400,,,是
+139959,90162,HC_溶血.csv,,DBAASPS_3666,400<,特殊寫法：數字後置比較符,=,=,=,400.0,400,,,是
+140165,90368,HC_溶血.csv,,DBAASPR_4163,up to 250,特殊寫法：up to 寫法,=,=,=,250.0,250,,,是
+140166,90369,HC_溶血.csv,,DBAASPR_4163,up to 250,特殊寫法：up to 寫法,=,=,=,250.0,250,,,是
+140167,90370,HC_溶血.csv,,DBAASPR_4164,up to 250,特殊寫法：up to 寫法,=,=,=,250.0,250,,,是
+140168,90371,HC_溶血.csv,,DBAASPR_4164,up to 250,特殊寫法：up to 寫法,=,=,=,250.0,250,,,是
+140171,90374,HC_溶血.csv,,DBAASPR_4165,up to 125,特殊寫法：up to 寫法,=,=,=,125.0,125,,,是
+140178,90381,HC_溶血.csv,,DBAASPR_4167,up to 125,特殊寫法：up to 寫法,=,=,=,125.0,125,,,是
+140782,90985,HC_溶血.csv,,DBAASPS_4874,200<,特殊寫法：數字後置比較符,=,=,=,200.0,200,,,是
+140783,90986,HC_溶血.csv,,DBAASPS_4875,200<,特殊寫法：數字後置比較符,=,=,=,200.0,200,,,是
+140790,90993,HC_溶血.csv,,DBAASPS_4882,200<,特殊寫法：數字後置比較符,=,=,=,200.0,200,,,是
+141222,91425,HC_溶血.csv,,DBAASPS_5343,100 (82),特殊寫法：括號附註,>,>,>,100.0,100,,,是
+141452,91655,HC_溶血.csv,,DBAASPS_5560,200<,特殊寫法：數字後置比較符,=,=,=,200.0,200,,,是
+141456,91659,HC_溶血.csv,,DBAASPS_5564,200<,特殊寫法：數字後置比較符,=,=,=,200.0,200,,,是

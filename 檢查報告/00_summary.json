@@ -1,0 +1,619 @@
+{
+  "generated_at": "2026-12-28 11:50:44",
+  "csv_rows": 153837,
+  "bridge_rows": 153837,
+  "db_rows": 103634,
+  "api_rows": 103634,
+  "matched": 103634,
+  "dropped": 50203,
+  "orphan_db": 0,
+  "diff_categories": {
+    "數值(僅空白差異)": 4,
+    "比較符號(語意正規化)": 77,
+    "單位(僅空白差異)": 3
+  },
+  "samples": {
+    "數值(僅空白差異)": [
+      [
+        1231,
+        "1_Escherichia_coli_IC50.csv",
+        "7.07\u0007±2.04",
+        "7.07±2.04"
+      ],
+      [
+        51611,
+        "2_Pseudomonas_aeruginosa_IC50.csv",
+        "7.92\u0007±2.06",
+        "7.92±2.06"
+      ],
+      [
+        84202,
+        "3_Staphylococcus_aureus_IC50.csv",
+        "7.0\u0007±1.2",
+        "7.0±1.2"
+      ],
+      [
+        84508,
+        "3_Staphylococcus_aureus_IC50.csv",
+        "0.9\u0007±0.1",
+        "0.9±0.1"
+      ]
+    ],
+    "比較符號(語意正規化)": [
+      [
+        6652,
+        "1_Escherichia_coli_MIC.csv",
+        "≥",
+        ">="
+      ],
+      [
+        11026,
+        "1_Escherichia_coli_MIC.csv",
+        "≥",
+        ">="
+      ],
+      [
+        11029,
+        "1_Escherichia_coli_MIC.csv",
+        "≥",
+        ">="
+      ],
+      [
+        16961,
+        "1_Escherichia_coli_MIC.csv",
+        ">>",
+        ">"
+      ],
+      [
+        24733,
+        "1_Escherichia_coli_MIC.csv",
+        ">>",
+        ">"
+      ],
+      [
+        26440,
+        "1_Escherichia_coli_MIC.csv",
+        ">>",
+        ">"
+      ]
+    ],
+    "單位(僅空白差異)": [
+      [
+        153627,
+        "HC_溶血.csv",
+        "",
+        null
+      ],
+      [
+        153628,
+        "HC_溶血.csv",
+        "",
+        null
+      ],
+      [
+        153737,
+        "HC_溶血.csv",
+        "",
+        null
+      ]
+    ]
+  },
+  "db_meta": {
+    "built_at": "2026-12-02 10:54:57",
+    "dedup": "DBASSP primary dedup: same seq_key+org_group+ind_family group with DBASSP present => other source_folder records removed to app/data/supplement.db",
+    "families": "{'HC50': 244, 'Hemolysis': 15727, 'IC50': 1580, 'MBC': 8326, 'MIC': 78139, 'OTHER': 24}",
+    "orgs": "{'EC': 32300, 'HC': 15995, 'MTB': 937, 'NTM': 725, 'PA': 20758, 'SA': 33325}",
+    "source_files": "30",
+    "total_peptides": "18895",
+    "total_records": "104040",
+    "dedup_count": "406",
+    "total_records_after_dedup": "103634",
+    "supplement_records": "406",
+    "consistency_fix": "2026-12-02 22:50:07"
+  },
+  "bridge_meta": {
+    "built_at": "2026-12-28 10:46:07",
+    "data_dir": "C:\\Users\\chieh\\Downloads\\LANDrop\\AMP_DATA_IN (2)\\指標分類",
+    "families": "{'HC50': 244, 'Hemolysis': 15727, 'IC50': 2377, 'MBC': 12756, 'MIC': 122709, 'OTHER': 24}",
+    "orgs": "{'EC': 51231, 'HC': 15995, 'MTB': 1198, 'NTM': 1001, 'PA': 32802, 'SA': 51610}",
+    "source_files": "36",
+    "total_peptides": "18895",
+    "total_records": "153837"
+  },
+  "export_ok": false,
+  "export_note": "回傳表頭為「value_display」，缺少 rid 等欄位（忽略 columns 參數）",
+  "api_transport": "api_records",
+  "value_representation_diff": 8178,
+  "non_standard_values": 83,
+  "non_standard_by_kind": {
+    "特殊寫法：範圍含比較符": 5,
+    "特殊寫法：箭頭範圍": 27,
+    "特殊寫法：逗號小數/小數含空格": 4,
+    "特殊寫法：數字後置比較符": 12,
+    "特殊寫法：科學記法(X10-n)": 27,
+    "特殊寫法：up to 寫法": 7,
+    "特殊寫法：括號附註": 1
+  },
+  "unit_risk": {
+    "a": 7,
+    "NaCl": 3,
+    "單位未知": 89,
+    "mg/ml": 4,
+    "%": 6,
+    "mL": 1,
+    "µg/L": 1
+  },
+  "unit_risk_families": {
+    "a|MBC": 7,
+    "NaCl|MBC": 3,
+    "單位未知|MIC": 86,
+    "mg/ml|MIC": 4,
+    "%|MIC": 6,
+    "mL|MIC": 1,
+    "單位未知|IC50": 1,
+    "單位未知|MBC": 2,
+    "µg/L|MIC": 1
+  },
+  "meta_inconsistent": [
+    [
+      "total_records",
+      104040,
+      103634,
+      "meta 表筆數與 records 實算不符（線上 /api/stats 用實算，不受影響）"
+    ],
+    [
+      "families.HC50",
+      244,
+      27,
+      "meta 指標家族統計過期"
+    ],
+    [
+      "families.IC50",
+      1580,
+      1556,
+      "meta 指標家族統計過期"
+    ],
+    [
+      "families.MBC",
+      8326,
+      8320,
+      "meta 指標家族統計過期"
+    ],
+    [
+      "families.MIC",
+      78139,
+      77994,
+      "meta 指標家族統計過期"
+    ],
+    [
+      "families.OTHER",
+      24,
+      10,
+      "meta 指標家族統計過期"
+    ],
+    [
+      "orgs.EC",
+      32300,
+      32209,
+      "meta 菌種統計過期"
+    ],
+    [
+      "orgs.HC",
+      15995,
+      15764,
+      "meta 菌種統計過期"
+    ],
+    [
+      "orgs.PA",
+      20758,
+      20718,
+      "meta 菌種統計過期"
+    ],
+    [
+      "orgs.SA",
+      33325,
+      33281,
+      "meta 菌種統計過期"
+    ]
+  ],
+  "hemolysis_parsed": {
+    "±SD 百分比": 745,
+    "帶比較符/約略": 1050,
+    "範圍百分比": 12
+  },
+  "hemolysis_special_rows": 1807,
+  "units": {
+    "%": {
+      "csv": 11,
+      "db": 6,
+      "api": 6
+    },
+    "(空)": {
+      "csv": 3,
+      "db": 0,
+      "api": 0
+    },
+    "M": {
+      "csv": 32,
+      "db": 29,
+      "api": 29
+    },
+    "NaCl": {
+      "csv": 3,
+      "db": 3,
+      "api": 3
+    },
+    "a": {
+      "csv": 7,
+      "db": 7,
+      "api": 7
+    },
+    "mL": {
+      "csv": 1,
+      "db": 1,
+      "api": 1
+    },
+    "mM": {
+      "csv": 16,
+      "db": 12,
+      "api": 12
+    },
+    "mg/L": {
+      "csv": 327,
+      "db": 30,
+      "api": 30
+    },
+    "mg/ml": {
+      "csv": 14,
+      "db": 4,
+      "api": 4
+    },
+    "nM": {
+      "csv": 19,
+      "db": 5,
+      "api": 5
+    },
+    "ng/ml": {
+      "csv": 4,
+      "db": 0,
+      "api": 0
+    },
+    "x": {
+      "csv": 2,
+      "db": 0,
+      "api": 0
+    },
+    "µ": {
+      "csv": 6,
+      "db": 0,
+      "api": 0
+    },
+    "µM": {
+      "csv": 33174,
+      "db": 3800,
+      "api": 3800
+    },
+    "µM/MBC": {
+      "csv": 4,
+      "db": 0,
+      "api": 0
+    },
+    "µg": {
+      "csv": 1,
+      "db": 0,
+      "api": 0
+    },
+    "µg/L": {
+      "csv": 1,
+      "db": 1,
+      "api": 1
+    },
+    "µg/ml": {
+      "csv": 120087,
+      "db": 99646,
+      "api": 99646
+    },
+    "µm": {
+      "csv": 1,
+      "db": 0,
+      "api": 0
+    },
+    "單位未知": {
+      "csv": 124,
+      "db": 90,
+      "api": 90
+    }
+  },
+  "unit_convert": {
+    "µg/ml|ok": 99644,
+    "µM|needs_mw": 3796,
+    "a|as_is": 7,
+    "NaCl|as_is": 3,
+    "mM|needs_mw": 12,
+    "mg/L|ok": 30,
+    "nM|needs_mw": 5,
+    "M|needs_mw": 29,
+    "單位未知|as_is": 89,
+    "µM|no_value": 4,
+    "mg/ml|as_is": 4,
+    "%|as_is": 6,
+    "µg/ml|no_value": 2,
+    "mL|as_is": 1,
+    "µg/L|as_is": 1,
+    "單位未知|no_value": 1
+  },
+  "dropped_by_folder": {
+    "dbAMP": 37995,
+    "DRAMP": 6496,
+    "ADP6": 5712
+  },
+  "dropped_by_family": {
+    "IC50": 821,
+    "MBC": 4436,
+    "MIC": 44715,
+    "HC50": 217,
+    "OTHER": 14
+  },
+  "dropped_by_org": {
+    "EC": 19022,
+    "PA": 12084,
+    "SA": 18329,
+    "NTM": 276,
+    "MTB": 261,
+    "HC": 231
+  },
+  "files": [
+    [
+      "1_Escherichia_coli_HC.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "1_Escherichia_coli_IC50.csv",
+      1252,
+      1252,
+      841,
+      411
+    ],
+    [
+      "1_Escherichia_coli_MBC.csv",
+      4675,
+      4675,
+      3058,
+      1617
+    ],
+    [
+      "1_Escherichia_coli_MIC.csv",
+      44811,
+      44811,
+      27823,
+      16988
+    ],
+    [
+      "1_Escherichia_coli_MIC50.csv",
+      250,
+      250,
+      248,
+      2
+    ],
+    [
+      "1_Escherichia_coli_MIC80.csv",
+      13,
+      13,
+      13,
+      0
+    ],
+    [
+      "1_Escherichia_coli_MIC90.csv",
+      230,
+      230,
+      226,
+      4
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_HC.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_IC50.csv",
+      388,
+      388,
+      226,
+      162
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_MBC.csv",
+      3067,
+      3067,
+      1919,
+      1148
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_MIC.csv",
+      29074,
+      29074,
+      18301,
+      10773
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_MIC50.csv",
+      108,
+      108,
+      107,
+      1
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_MIC80.csv",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "2_Pseudomonas_aeruginosa_MIC90.csv",
+      164,
+      164,
+      164,
+      0
+    ],
+    [
+      "3_Staphylococcus_aureus_HC.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "3_Staphylococcus_aureus_IC50.csv",
+      651,
+      651,
+      421,
+      230
+    ],
+    [
+      "3_Staphylococcus_aureus_MBC.csv",
+      4861,
+      4861,
+      3235,
+      1626
+    ],
+    [
+      "3_Staphylococcus_aureus_MIC.csv",
+      45702,
+      45702,
+      29235,
+      16467
+    ],
+    [
+      "3_Staphylococcus_aureus_MIC50.csv",
+      163,
+      163,
+      161,
+      2
+    ],
+    [
+      "3_Staphylococcus_aureus_MIC80.csv",
+      39,
+      39,
+      39,
+      0
+    ],
+    [
+      "3_Staphylococcus_aureus_MIC90.csv",
+      194,
+      194,
+      190,
+      4
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_HC.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_IC50.csv",
+      37,
+      37,
+      23,
+      14
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_MBC.csv",
+      105,
+      105,
+      70,
+      35
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_MIC.csv",
+      723,
+      723,
+      496,
+      227
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_MIC50.csv",
+      38,
+      38,
+      38,
+      0
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_MIC80.csv",
+      13,
+      13,
+      13,
+      0
+    ],
+    [
+      "4_NTM_non_tuberculous_mycobacteria_MIC90.csv",
+      85,
+      85,
+      85,
+      0
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_HC.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_IC50.csv",
+      49,
+      49,
+      45,
+      4
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_MBC.csv",
+      48,
+      48,
+      38,
+      10
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_MIC.csv",
+      880,
+      880,
+      633,
+      247
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_MIC50.csv",
+      94,
+      94,
+      94,
+      0
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_MIC80.csv",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "5_MTBC_tuberculosis_complex_MIC90.csv",
+      127,
+      127,
+      127,
+      0
+    ],
+    [
+      "HC_溶血.csv",
+      15995,
+      15995,
+      15764,
+      231
+    ]
+  ]
+}

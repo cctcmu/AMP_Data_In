@@ -1,0 +1,11 @@
+﻿項目,meta表值,records實算值,說明
+total_records,104040,103634,meta 表筆數與 records 實算不符（線上 /api/stats 用實算，不受影響）
+families.HC50,244,27,meta 指標家族統計過期
+families.IC50,1580,1556,meta 指標家族統計過期
+families.MBC,8326,8320,meta 指標家族統計過期
+families.MIC,78139,77994,meta 指標家族統計過期
+families.OTHER,24,10,meta 指標家族統計過期
+orgs.EC,32300,32209,meta 菌種統計過期
+orgs.HC,15995,15764,meta 菌種統計過期
+orgs.PA,20758,20718,meta 菌種統計過期
+orgs.SA,33325,33281,meta 菌種統計過期
