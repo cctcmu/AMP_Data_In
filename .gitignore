@@ -1,0 +1,33 @@
+# ---- 暫存 / 測試 ----
+.build_portable/
+.tmp_qa/
+.llm-wiki/
+.agnes/
+.cowork-temp/
+.uploads/
+.workbuddy/
+.zwork/
+__pycache__/
+*.pyc
+
+# ---- 大型資料與建置產物（不進 Git；EXE 由 GitHub Release 附件發佈）----
+AMP_Data_In.exe
+*.exe
+*.dll
+*.db
+*.zip
+*.bak*
+*.log
+exports/
+MIC/
+MIC_*/
+指標分類/
+DOWN
+4
+_checkinbox_verify.png
+app/data/
+app/ml_venv/
+app/exports/
+deploy/__pycache__/
+
+.tools/
