@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIC BioActivity Intelligence｜生物活性資料整合與視覺化分析平台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧬</text></svg>">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="34" height="34">
+        <path d="M10 6c0 10 20 10 20 20M30 6c0 10-20 10-20 20M10 34c0-6 20-6 20-12"
+              fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="10" cy="6" r="2.4" fill="#22d3ee"/>
+        <circle cx="30" cy="6" r="2.4" fill="#a78bfa"/>
+        <circle cx="10" cy="34" r="2.4" fill="#a78bfa"/>
+        <circle cx="30" cy="34" r="2.4" fill="#22d3ee"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>MIC BioActivity Intelligence</h1>
+      <p><span data-i18n="brand.sub">生物活性資料整合與視覺化分析平台</span> <span class="ver">v1.25</span></p>
+    </div>
+  </div>
+
+  <div class="topright">
+    <div class="topmeta" id="topmeta">
+      <div class="tm-item"><span class="tm-k" data-i18n="tm.records">資料紀錄</span><span class="tm-v" id="tm-records">—</span></div>
+      <div class="tm-item"><span class="tm-k" data-i18n="tm.peptides">唯一肽序列</span><span class="tm-v" id="tm-peptides">—</span></div>
+      <div class="tm-item"><span class="tm-k" data-i18n="tm.sources">資料來源</span><span class="tm-v" id="tm-sources">—</span></div>
+      <div class="tm-item"><span class="tm-k" data-i18n="tm.built">索引建置</span><span class="tm-v sm" id="tm-built">—</span></div>
+    </div>
+    <div class="langsw" id="langsw" role="group" data-i18n-title="lang.switch" aria-label="Language">
+      <button type="button" data-lang="zh" class="on">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="overview" role="tab" data-i18n="tab.overview">01｜可視化總覽</button>
+  <button class="tab" data-tab="search" role="tab" data-i18n="tab.search">02｜查詢與全部資料</button>
+  <button class="tab" data-tab="plan" role="tab" data-i18n="tab.plan">03｜建置計畫與判讀原則</button>
+</nav>
+
+<main>
+
+<!-- ================= 01 總覽 ================= -->
+<section class="panel active" id="tab-overview">
+  <div class="kpi-row" id="kpi-row"></div>
+
+  <div class="grid-2">
+    <div class="card span-2">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="ov.hist.title">MIC 活性值分布（對數刻度）</h2>
+          <p class="sub" data-i18n="ov.hist.sub">橫軸為 µg/ml 的 1/4 decade 分箱；同一數值在不同菌種／實驗條件下不可直接比較，僅供整體分布參考。</p>
+        </div>
+        <div class="seg" id="hist-toggle">
+          <button class="on" data-h="mic">MIC</button>
+          <button data-h="all" data-i18n="ov.hist.all">全部指標</button>
+        </div>
+      </div>
+      <div class="chart" id="chart-hist"></div>
+      <div class="legend" id="hist-legend"></div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="ov.orgs">菌種資料量</h2></div>
+      <div class="chart" id="chart-orgs"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="ov.fams">活性指標家族組成</h2></div>
+      <div class="chart" id="chart-families"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="ov.srcs">資料來源組成</h2></div>
+      <div class="chart" id="chart-sources"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="ov.micsum">各菌種 MIC 分位摘要</h2>
+        <p class="sub" data-i18n="ov.micsum.sub">以對數中位數排序；數值越低通常代表抑制作用越強（須同條件比較）。</p></div>
+      </div>
+      <div id="table-micsummary" class="tablewrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="ov.length">序列長度分布</h2>
+        <p class="sub" data-i18n="ov.length.sub">以正規化序列計算之胺基酸殘基數。</p></div>
+      </div>
+      <div class="chart" id="chart-length"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card span-2">
+      <div class="card-head">
+        <div>
+          <h2 data-i18n="ov.scatter">MIC 與溶血選擇性散佈圖（log–log）</h2>
+          <p class="sub" data-i18n="ov.scatter.sub">同時具備 MIC 與 50% 溶血濃度（HC50）資料的肽；兩軸皆為對數刻度（µg/ml）。越靠左下（MIC 低、HC50 高）選擇性越好；虚線為 SI = HC50 ÷ MIC 等值線。點擊任一點可查詢該胜肽。</p>
+        </div>
+        <div class="legend" id="scatter-legend"></div>
+      </div>
+      <div class="chart" id="chart-scatter"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="ov.top">活性紀錄數最高的肽</h2></div>
+      <div id="table-top" class="tablewrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="ov.sel">MIC 與溶血性兼具的肽（選擇性參考）</h2>
+        <p class="sub" data-i18n="ov.sel.sub">同時具備抗菌 MIC 與溶血性資料，可用於評估選擇性風險。</p></div>
+      </div>
+      <div id="table-selectivity" class="tablewrap"></div>
+    </div>
+  </div>
+
+  <!-- v1.7 跨菌種活性熱圖 -->
+  <div class="card" id="card-heatmap">
+    <div class="card-head">
+      <div>
+        <h2 data-i18n="ov.heatmap">跨菌種活性熱圖</h2>
+        <p class="sub" data-i18n="ov.heatmap.sub">
+          顯示各肽對各菌種的最低 MIC／HC50（µg/ml）；顏色越深代表數值越低（抗菌效力越強）。
+          點擊任意肽可切換至查詢頁檢視全部細節。
+        </p>
+      </div>
+      <div class="row-actions">
+        <label class="opt-inline"><span data-i18n="ov.heatmap.org">菌種</span>
+          <select id="hm-org"></select>
+        </label>
+        <label class="opt-inline"><span data-i18n="ov.heatmap.limit">顯示筆數</span>
+          <select id="hm-limit"><option>30</option><option selected>50</option><option>100</option></select>
+        </label>
+        <button class="btn" id="btn-hm-refresh" data-i18n="ov.heatmap.refresh">重繪</button>
+      </div>
+    </div>
+    <div class="heatmap-wrap" id="heatmap-table"></div>
+  </div>
+
+  <!-- v1.7 統計檢定 -->
+  <div class="card" id="card-stats">
+    <div class="card-head">
+      <div>
+        <h2 data-i18n="ov.stats">統計分布與雙群比較</h2>
+        <p class="sub" data-i18n="ov.stats.sub">
+          依分組欄位展示 MIC／MBC 的 n、中位數、IQR、平均；可選兩組做 Welch t-test 與 Mann-Whitney U。
+        </p>
+      </div>
+      <div class="row-actions">
+        <label class="opt-inline"><span data-i18n="ov.stats.metric">指標</span>
+          <select id="st-metric">
+            <option selected>MIC</option><option>MBC</option><option value="ALL">ALL</option>
+          </select>
+        </label>
+        <label class="opt-inline"><span data-i18n="ov.stats.groupby">分組</span>
+          <select id="st-group">
+            <option selected value="org_group">菌種群組</option>
+            <option value="ind_family">指標家族</option>
+            <option value="source_folder">資料來源</option>
+          </select>
+        </label>
+        <button class="btn" id="btn-st-refresh" data-i18n="ov.stats.apply">套用</button>
+      </div>
+    </div>
+
+    <!-- 分布統計表 -->
+    <div class="tablewrap" id="st-dist-table"></div>
+
+    <!-- 雙群比較控制列 -->
+    <div class="stats-pair-row">
+      <span class="stats-pair-label" data-i18n="ov.stats.pair">雙群比較</span>
+      <label class="opt-inline"><span data-i18n="ov.stats.pair.a">群組 A</span>
+        <select id="st-a"><option value="EC" data-i18n="">大腸桿菌 EC</option>
+          <option value="PA">綠膿桿菌 PA</option>
+          <option value="SA">金黃葡萄球菌 SA</option>
+          <option value="NTM">非結核分枝桿菌 NTM</option>
+          <option value="MTB">結核分枝桿菌 TM</option>
+          <option value="HC">溶血 HC</option></select>
+      </label>
+      <label class="opt-inline"><span data-i18n="ov.stats.pair.b">群組 B</span>
+        <select id="st-b"><option value="PA" data-i18n="">綠膿桿菌 PA</option>
+          <option value="EC">大腸桿菌 EC</option>
+          <option value="SA">金黃葡萄球菌 SA</option>
+          <option value="NTM">非結核分枝桿菌 NTM</option>
+          <option value="MTB">結核分枝桿菌 TM</option>
+          <option value="HC">溶血 HC</option></select>
+      </label>
+      <button class="btn primary" id="btn-st-compare" data-i18n="ov.stats.compare">比較</button>
+    </div>
+    <div id="st-compare-result" class="tablewrap"></div>
+  </div>
+
+  <!-- v1.7 資料溯源 -->
+  <div class="card" id="card-prov">
+    <div class="card-head">
+      <div>
+        <h2 data-i18n="ov.prov">資料溯源查詢</h2>
+        <p class="sub" data-i18n="ov.prov.sub">輸入紀錄編號（rid）或序列 / 名稱，查看該筆資料的完整溯源資訊（參考文獻、實驗條件、資料來源等）。</p>
+      </div>
+    </div>
+    <div class="prov-search">
+      <input type="search" id="prov-q" data-i18n-ph="ov.prov.ph" placeholder="例：EC-000015  或  CATH-1  或  AKKF…">
+      <button class="btn primary" id="btn-prov" data-i18n="ov.prov.go">查詢</button>
+    </div>
+    <div id="prov-result" class="prov-result"></div>
+  </div>
+</section>
+
+<!-- ================= 03 查詢與全部資料（原 02＋03 整併） ================= -->
+<section class="panel" id="tab-search">
+  <!-- 步驟 1：菌種（最上級條件，所有子頁籤共用） -->
+  <div class="card stepcard step1">
+    <div class="card-head">
+      <div class="steptitle">
+        <span class="stepno">1</span>
+        <div>
+          <h2 data-i18n="s.org.pick">先選擇菌種</h2>
+          <p class="sub" data-i18n="s.org.hint">多數研究流程是先決定菌種再挑選胜肽；選定菌種後，下方結果將只顯示該菌種的活性資料。</p>
+        </div>
+      </div>
+    </div>
+    <div class="orgpick-grid" id="s-orgs"></div>
+  </div>
+
+  <!-- 子頁籤：查詢 / 全部資料 / SI 專區 / ML 預測與 XAI（多序列對比 v1.22 起移至查詢結果與 SI 表格正下方） -->
+  <div class="subtabbar" id="st-tabs">
+    <button class="stab on" data-subtab="query" data-i18n="stab.query">查詢</button>
+    <button class="stab" data-subtab="records" data-i18n="stab.records">全部資料</button>
+    <button class="stab" data-subtab="si" data-i18n="stab.si">SI 專區</button>
+    <button class="stab" data-subtab="hc50" data-i18n="hc.tab">HC50 曲線挖掘</button>
+    <button class="stab" data-subtab="ml" data-i18n="stab.ml">ML 預測與 XAI</button>
+  </div>
+
+  <!-- ── 子頁籤 A：查詢（原 03 步驟 2） ── -->
+  <div class="stab-body" data-subtab="query">
+    <div class="card stepcard step2">
+      <div class="card-head">
+        <div class="steptitle">
+          <span class="stepno">2</span>
+          <div>
+            <h2 data-i18n="s.title">序列 / 編號 / 名稱 統一查詢</h2>
+            <p class="sub" data-i18n="s.title.sub">輸入胺基酸序列、資料庫編號、系列菌種編號、owner_peptide_id 或肽名稱；系統會自動判斷型態並依序嘗試比對。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="searchbox">
+        <svg class="sicon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="s-q" autocomplete="off" spellcheck="false"
+               placeholder="AKKFAKKFAKKFAKKFAKKFAKKF   /   DBAASPS_1293   /   EC-000015   /   CATH-1">
+        <button class="btn ghost" id="s-clear" data-i18n="s.clear">清除</button>
+        <button class="btn primary" id="s-go" data-i18n="s.go">查詢</button>
+      </div>
+      <div class="suggest" id="s-suggest" hidden></div>
+
+      <div class="searchopts">
+        <label class="opt"><span data-i18n="s.mode">查詢模式</span>
+          <select id="s-mode">
+            <option value="auto" data-i18n="s.mode.auto">自動判斷</option>
+            <option value="seq_exact" data-i18n="s.mode.seq_exact">完全序列</option>
+            <option value="seq_sub" data-i18n="s.mode.seq_sub">序列片段</option>
+            <option value="segment" data-i18n="s.mode.segment">多聚體片段</option>
+            <option value="data_id" data-i18n="s.mode.data_id">資料ID</option>
+            <option value="series" data-i18n="s.mode.series">系列編號</option>
+            <option value="owner" data-i18n="s.mode.owner">owner_peptide_id</option>
+            <option value="name" data-i18n="s.mode.name">肽名稱</option>
+            <option value="name_exact" data-i18n="s.mode.name_exact">肽名稱(完全)</option>
+            <option value="fts" data-i18n="s.mode.fts">全文搜尋</option>
+            <option value="similar" data-i18n="s.mode.similar">僅近似序列</option>
+          </select>
+        </label>
+        <label class="opt"><span><span data-i18n="s.mi">近似門檻</span> <b id="s-mi-val">60</b><span data-i18n="s.mi.unit">% identity</span></span>
+          <input type="range" id="s-mi" min="30" max="95" step="5" value="60">
+        </label>
+        <label class="opt"><span data-i18n="s.limit">結果數量</span>
+          <select id="s-limit"><option>10</option><option selected>20</option><option>50</option><option>100</option></select>
+        </label>
+        <label class="opt check"><input type="checkbox" id="s-similar" checked><span data-i18n="s.similar">無完全相符時啟用近似比對</span></label>
+        <label class="opt check"><input type="checkbox" id="s-segments" checked><span data-i18n="s.segments">搜尋多聚體片段</span></label>
+      </div>
+
+      <div class="examples">
+        <span data-i18n="s.examples">範例：</span>
+        <button class="chip" data-q="AKKFAKKFAKKFAKKFAKKFAKKF">AKKFAKKFAKKFAKKFAKKFAKKF</button>
+        <button class="chip" data-q="DBAASPS_1293">DBAASPS_1293</button>
+        <button class="chip" data-q="EC-000015">EC-000015</button>
+        <button class="chip" data-q="CATH-1">CATH-1</button>
+        <button class="chip" data-q="KWLNALLHHGLNCAKGVLA">KWLNALLHHGLNCAKGVLA</button>
+        <button class="chip" data-q="Dermaseptin S4">Dermaseptin S4</button>
+      </div>
+    </div>
+
+    <div id="search-results"></div>
+
+    <!-- 多序列對比區塊（v1.22）：直接顯示在查詢結果正下方；切到 SI 子頁籤時由 placeCmpBlock() 移到 SI 表格正下方 -->
+    <div class="cmp-slot" id="cmp-slot-query">
+      <div class="cmp-block" id="cmp-block">
+        <div class="card">
+          <div class="card-head">
+            <div><h2 data-i18n="scmp.title">多序列對比｜指定菌種一次比對多序列</h2>
+              <p class="sub" data-i18n="scmp.sub">輸入最多 8 條序列（英逗號或換行分隔），依上方步驟 1 的菌種比對每序列之最佳 MIC／HC50／SI 與理化性質，並自動摘要差異點。</p></div>
+            <div class="row-actions">
+              <button class="btn primary" id="btn-cmp-go" data-i18n="scmp.go">比對</button>
+            </div>
+          </div>
+          <!-- 已選序列 chips（勾選清單、建議加入、+對比按鈕共用此狀態） -->
+          <div class="chips" id="cmp-chips"></div>
+          <div class="toolrow" id="cmp-add-row">
+            <input type="search" id="cmp-add-input" class="browse-input"
+              data-i18n-ph="scmp.add.ph" placeholder="輸入序列或名稱後從建議挑選（可用逗號分隔多個）">
+            <button class="btn xs" id="cmp-add-btn" data-i18n="scmp.add">加入</button>
+            <button class="btn ghost xs" id="cmp-load-examples" data-i18n="scmp.examples">載入範例</button>
+          </div>
+          <div id="cmp-suggest"></div>
+          <!-- 隱藏 textarea：chips 狀態的載體，runSeqCompare() 邏輯不變 -->
+          <textarea id="cmp-seqs" rows="3" hidden aria-hidden="true" tabindex="-1"
+            data-i18n-ph="scmp.ph" placeholder="KKLLKLLKLLL, GLLKRIKTLL, ILPWKWPWWPWRR"></textarea>
+        </div>
+        <div id="cmp-new-result"><div class="empty" data-i18n="scmp.empty">尚未載入</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 子頁籤 B：全部資料（原 02 整併） ── -->
+  <div class="stab-body" data-subtab="records" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="rec.filter">資料篩選</h2>
+          <p class="sub" data-i18n="rec.filter.sub">所有條件皆可疊加；「關鍵字」會比對名稱、序列、資料ID、菌株、系列編號等欄位。</p></div>
+        <div class="row-actions">
+          <button class="btn" id="btn-reset" data-i18n="rec.reset">重設</button>
+          <button class="btn" id="btn-export-ntm" data-i18n-title="rec.export.ntm.title" title="輸出非結核分枝桿菌（NTM）全部資料" data-i18n="rec.export.ntm">匯出 NTM CSV</button>
+          <button class="btn" id="btn-export-mtb" data-i18n-title="rec.export.mtb.title" title="輸出結核分枝桿菌群（TM／MTBC）全部資料" data-i18n="rec.export.mtb">匯出 TM CSV</button>
+          <button class="btn primary" id="btn-export" data-i18n="rec.export">匯出 CSV</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="fld grow">
+          <span data-i18n="f.q">關鍵字</span>
+          <input type="search" id="f-q" data-i18n-ph="f.q.ph" placeholder="例：CATH-1、AKKFAKKFAKKF、DBAASPS_1293、Escherichia coli ATCC 25922">
+        </label>
+        <label class="fld"><span data-i18n="f.org">菌種群組</span><select id="f-org"></select></label>
+        <label class="fld"><span data-i18n="f.family">指標家族</span><select id="f-family"></select></label>
+        <label class="fld"><span data-i18n="f.indicator">活性指標</span><select id="f-indicator"></select></label>
+        <label class="fld"><span data-i18n="f.source">資料來源</span><select id="f-source"></select></label>
+        <label class="fld"><span data-i18n="f.unit">單位</span><select id="f-unit"></select></label>
+        <label class="fld"><span data-i18n="f.comparison">比較符號</span><select id="f-comparison"></select></label>
+        <label class="fld sm"><span data-i18n="f.min">值下限</span><input type="number" id="f-min" step="any" data-i18n-ph="f.any" placeholder="不限"></label>
+        <label class="fld sm"><span data-i18n="f.max">值上限</span><input type="number" id="f-max" step="any" data-i18n-ph="f.any" placeholder="不限"></label>
+        <label class="fld sm"><span data-i18n="f.size">每頁筆數</span>
+          <select id="f-size">
+            <option>25</option><option selected>50</option><option>100</option>
+            <option>200</option><option>500</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="rec.table">資料表</h2><p class="sub" id="rec-summary">—</p></div>
+        <div class="row-actions">
+          <label class="toggle"><input type="checkbox" id="f-allcols"><span data-i18n="rec.allcols">顯示全部欄位</span></label>
+        </div>
+      </div>
+      <div class="tablewrap tall" id="rec-table"></div>
+      <div class="pager" id="rec-pager"></div>
+    </div>
+
+    <!-- 補充資料（DBASSP 為主去重：同序列不同來源／不同數值） -->
+    <div class="card" id="supp-card" style="display:none">
+      <div class="card-head">
+        <div><h2 data-i18n="supp.title">補充資料｜同序列不同來源／數值</h2>
+          <p class="sub" data-i18n="supp.sub">DBASSP 為主去重時，同序列同菌種但其他來源的紀錄已移除；此區提供同序列但數值不同的對照（value_diff_pairs）與全量移除紀錄查詢。</p></div>
+        <div class="row-actions">
+          <button class="btn on" id="supp-btn-diff" data-i18n="supp.view.diff">查看數值差異對照</button>
+          <button class="btn" id="supp-btn-removed" data-i18n="supp.view.removed">查看移除紀錄</button>
+          <input type="search" id="supp-q" data-i18n-ph="supp.q.ph" placeholder="序列 / 名稱 / 編號" style="width:200px">
+          <button class="btn primary" id="btn-supp-search" data-i18n="supp.go">查詢</button>
+        </div>
+      </div>
+      <div id="supp-summary" class="sub" style="margin:6px 0"></div>
+      <div class="tablewrap" id="supp-table"><div class="empty" data-i18n="supp.empty">尚未載入</div></div>
+    </div>
+  </div>
+
+  <!-- ── 子頁籤 C：SI 專區（MIC 與 HC50 皆有，SI = HC50/MIC） ── -->
+  <div class="stab-body" data-subtab="si" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="si.title">SI 專區｜MIC × HC50 雙數據序列</h2>
+          <p class="sub" data-i18n="si.sub">僅收錄同一序列同時具 MIC 與 HC50（50% 溶血濃度；µM 依分子量換算 µg/ml）資料者；SI = HC50 / best MIC，越大代表相對毒性空間越高。菌種可用本卡片「菌種」下拉切換（預設跟隨上方步驟 1，切換只影響 SI 專區）。</p></div>
+        <div class="row-actions">
+          <label class="fld sm"><span data-i18n="si.mode">分析模式</span>
+            <select id="si-mode">
+              <option value="single" data-i18n="si.mode.single">單菌種排行</option>
+              <option value="multi" data-i18n="si.mode.multi">多菌種排行</option>
+              <option value="matrix" data-i18n="si.mode.matrix">多菌種對照表</option>
+            </select>
+          </label>
+          <label class="fld sm" id="si-org-wrap"><span data-i18n="si.org">菌種</span>
+            <select id="si-org"></select>
+          </label>
+          <label class="fld sm" id="si-msort-wrap" hidden><span data-i18n="si.msort">對照排序</span>
+            <select id="si-msort">
+              <option value="orgs" data-i18n="si.msort.orgs">菌種數（多→少）</option>
+              <option value="si" data-i18n="si.msort.si">最差 SI（高→低）</option>
+              <option value="hc50" data-i18n="si.msort.hc50">HC50（低→高）</option>
+            </select>
+          </label>
+          <label class="fld sm check" id="si-minorgs-wrap" hidden><input type="checkbox" id="si-minorgs" checked><span data-i18n="si.minorgs">僅 ≥2 菌種</span></label>
+          <label class="fld sm" id="si-minsi-wrap"><span data-i18n="si.minsi">SI ≥</span><input type="number" id="si-minsi" step="any" style="width:70px"></label>
+          <label class="fld sm"><span data-i18n="si.sort">排序</span>
+            <select id="si-sort">
+              <option value="si" data-i18n="si.sort.si">SI 由高至低</option>
+              <option value="mic" data-i18n="si.sort.mic">MIC 由低至高</option>
+              <option value="hc50" data-i18n="si.sort.hc50">HC50 由低至高</option>
+            </select>
+          </label>
+          <label class="fld sm" id="si-size-wrap"><span data-i18n="si.pagesize">每頁</span>
+            <select id="si-size"><option>25</option><option selected>50</option><option>100</option><option>200</option></select>
+          </label>
+          <button class="btn primary" id="btn-si-go" data-i18n="si.go">查詢</button>
+        </div>
+      </div>
+      <div id="si-summary" class="sub" style="margin:6px 0"></div>
+      <div class="tablewrap tall" id="si-table"><div class="empty" data-i18n="si.empty">尚未載入</div></div>
+      <div class="pager" id="si-pager"></div>
+    </div>
+
+    <!-- 多序列對比插槽（v1.22）：切到 SI 子頁籤時，compare 區塊會移到這裡（SI 表格正下方） -->
+    <div class="cmp-slot" id="cmp-slot-si"></div>
+  </div>
+
+  <!-- ── 子頁籤 D：HC50 曲線挖掘（非正式溶血資料再分析；原資料與 HC50 欄位不動，僅額外標示） ── -->
+  <div class="stab-body" data-subtab="hc50" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 data-i18n="hc.title">HC50 曲線挖掘（非正式資料再分析）</h2>
+          <p class="sub" data-i18n="hc.sub">由非正式溶血資料重建濃度—溶血曲線：只取「=」實測點、排除「&gt;／&lt;」邊界值，以 Log 插值與 4PL 交叉檢查後額外標示推定 HC50。原始資料與原 HC50 欄位未改動，本頁數值一律視為非正式推定值。</p></div>
+        <div class="row-actions">
+          <label class="fld sm"><span data-i18n="hc.col.grade">等級</span>
+            <select id="hc-grade">
+              <option value="ALL" data-i18n="hc.filter.all">全部等級</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+            </select>
+          </label>
+          <label class="fld sm"><span data-i18n="hc.col.verdict">判定</span>
+            <select id="hc-verdict">
+              <option value="ALL" data-i18n="hc.filter.all">全部</option>
+              <option value="confirmed" data-i18n="hc.verdict.confirmed">確認級</option>
+              <option value="tentative" data-i18n="hc.verdict.tentative">暫時級</option>
+              <option value="review" data-i18n="hc.verdict.review">待核驗</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="kpi-row" id="hc-stats"></div>
+      <p class="sub" id="hc-hint" style="margin:4px 0 8px" data-i18n="hc.stat.hint">所有數值皆為由原始濃度—溶血率推定的非正式 HC50，非原始實測值。</p>
+
+      <details id="hc-near-wrap" hidden style="margin:0 0 10px">
+        <summary class="sub" id="hc-near-sum"></summary>
+        <div class="tablewrap" id="hc-near"></div>
+      </details>
+
+      <div class="tablewrap tall" id="hc-table"><div class="empty" data-i18n="hc.empty">尚未載入</div></div>
+      <p class="sub" data-i18n="hc.foot">推定 HC50 不納入正式 ACP 訓練資料，僅標示為非正式推定值。</p>
+    </div>
+  </div>
+
+  <!-- ── 子頁籤 E：ML 預測與 XAI（原 04 頁整併至此） ── -->
+  <div class="stab-body" data-subtab="ml" hidden>
+  <div class="card warn" id="ml-disclaimer">
+    <div class="card-head"><div><h2 data-i18n="ml.disclaimer.title">研究輔助，非醫訊</h2></div></div>
+    <p data-i18n-html="ml.disclaimer" style="margin:0"></p>
+  </div>
+
+  <div class="card" id="mic-card">
+    <div class="card-head">
+      <div><h2 data-i18n="mic.title">深度模型 MIC 預測（5 菌種）</h2>
+        <p class="sub" data-i18n="mic.sub">輸入候選序列，直接取得各菌種 MIC 預測：NTM／MTBC 用 Shared RF＋ESM-2（µg/ml），EC／SA／PA 用 AMP-Designer GPT-2（µM；> 32 aa 以 32-aa 重疊切片平均）。</p></div>
+      <div class="row-actions"><span class="pill" id="mic-status-pill">—</span></div>
+    </div>
+    <div class="filters" id="mic-species"></div>
+    <div style="margin-top:6px">
+      <label class="fld" style="display:block"><span data-i18n="mic.seq">序列（每行一條，或逗號分隔；僅接受 20 種標準胺基酸）</span>
+        <textarea id="mic-seqs" rows="5" style="width:100%;margin-top:4px;font-family:var(--mono)" placeholder="GIGKFLHSAKKFGKAFVGEIMNS&#10;AARVTIIRIRNKRTGKVTII"></textarea></label>
+    </div>
+    <div class="row-actions" style="margin-top:8px;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="btn-mic-run" data-i18n="mic.run">預測 MIC</button>
+      <span class="dim" data-i18n="mic.hint">首次執行需載入模型（約 1–2 分鐘）；之後每批約 30–60 秒。結果僅供研究參考，非醫訊。</span>
+    </div>
+    <div class="tablewrap" id="mic-result" style="margin-top:10px"><div class="empty" data-i18n="mic.empty">尚未預測</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 data-i18n="ml.rec.title">胜肽推薦與預選</h2>
+        <p class="sub" data-i18n="ml.rec.sub">依目標菌種做 in-silico 預排名（觀測＋LightGBM 預測），只送 Top-N 上機確認，減少濕實驗量。</p></div>
+      <div class="row-actions">
+        <button class="btn" id="btn-ml-export" data-i18n="ml.export.csv">匯出工作單 CSV</button>
+        <button class="btn" id="btn-ml-fasta" data-i18n="ml.export.fasta">匯出 FASTA</button>
+      </div>
+    </div>
+    <div class="filters">
+      <label class="fld"><span data-i18n="ml.org">目標菌種</span>
+        <select id="ml-org">
+          <option selected value="SA">SA 金黃葡萄球菌</option>
+          <option value="EC">EC 大腸桿菌</option>
+          <option value="PA">PA 綠膿桿菌</option>
+          <option value="NTM">NTM 非結核分枝桿菌</option>
+          <option value="MTB">MTB 結核分枝桿菌群</option>
+        </select></label>
+      <label class="fld"><span data-i18n="ml.safety">HC50 安全門檻（µg/ml）</span>
+        <input type="number" id="ml-safety" step="any" placeholder="不限" style="width:110px"></label>
+      <label class="fld"><span data-i18n="ml.topn">顯示筆數</span>
+        <select id="ml-topn"><option>20</option><option selected>30</option><option>50</option><option>100</option></select></label>
+      <label class="fld"><span data-i18n="ml.sort">排序</span>
+        <select id="ml-sort">
+          <option selected value="pred">預測 MIC（強→弱）</option>
+          <option value="obs">觀測 MIC</option>
+          <option value="si">選擇性 SI（高→低）</option>
+        </select></label>
+      <label class="fld grow"><span data-i18n="ml.q">序列／名稱</span>
+        <input type="search" id="ml-q" placeholder="如 AKK 或 名稱" style="width:180px"></label>
+      <label class="fld"><span data-i18n="ml.active">僅 active（MIC≤16）</span>
+        <select id="ml-active"><option value="">不限</option><option value="1">是</option></select></label>
+      <button class="btn primary" id="btn-ml-run" data-i18n="ml.run">執行推薦</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 data-i18n="ml.table.title">候選清單</h2><p class="sub" id="ml-summary">—</p></div>
+      <div class="row-actions"><span class="pill org" id="ml-model-pill">model: —</span></div>
+    </div>
+    <div class="tablewrap tall" id="ml-table"><div class="empty" data-i18n="ml.empty">尚未執行</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 data-i18n="ml.profilecard.title">序列全覽（觀測＋預測＋跨來源 † 衝突＋溯源）</h2>
+        <p class="sub" data-i18n="ml.profilecard.sub">輸入任序列直接查全覽，不依賴推薦清單；與 03 頁命中卡片的 † 標記互相跳轉。</p></div>
+    </div>
+    <div class="filters">
+      <label class="fld grow"><span data-i18n="ml.profilecard.seq">序列</span>
+        <input type="search" id="mlp-seq" placeholder="例：XXXX 或 AKKFAKKF…" style="width:240px"></label>
+      <button class="btn primary" id="btn-mlp-run" data-i18n="ml.profilecard.go">全覽</button>
+    </div>
+    <div id="mlp-result"><div class="empty" data-i18n="ml.profilecard.empty">尚未查詢</div></div>
+    <div class="mlp-sub">
+      <h3 class="sub" data-i18n="ml.cross.title">同序列全量跨來源值（並排熱圖）</h3>
+      <div id="mlp-cross"><div class="empty" data-i18n="ml.cross.empty">尚未載入</div></div>
+    </div>
+    <div class="mlp-sub">
+      <h3 class="sub" data-i18n="ml.similar.title">相似度候選（同 5-mer 家族）</h3>
+      <div id="mlp-similar"><div class="empty" data-i18n="ml.similar.empty">尚未載入</div></div>
+    </div>
+    <div class="mlp-sub">
+      <h3 class="sub" data-i18n="ml.pk.title">耐藥性／體藥學（PK）資料缺口</h3>
+      <div id="mlp-pk"><div class="empty" data-i18n="ml.pk.empty">尚未載入</div></div>
+    </div>
+    <div class="mlp-sub">
+      <h3 class="sub" data-i18n="ml.synth.title">合成可行性評估</h3>
+      <div id="mlp-synth"><div class="empty" data-i18n="ml.pk.empty">尚未載入</div></div>
+    </div>
+    <div class="mlp-sub">
+      <h3 class="sub" data-i18n="ml.meta.title">實驗條件正規化跨研究 meta 分析</h3>
+      <div id="mlp-meta"><div class="empty" data-i18n="ml.pk.empty">尚未載入</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 data-i18n="ml.model.title">特徵重要性與預測模型（獨立驗證）</h2>
+        <p class="sub" data-i18n="ml.model.sub">SHAP 重要性在 train 池與跨菌種 holdout（NTM+MTB）的穩定性（Spearman ρ）；ρ 高＝特徵在跨菌種時仍穩。</p></div>
+      <div class="row-actions"><button class="btn" id="btn-model-load" data-i18n="ml.model.load">載入驗證摘要</button></div>
+    </div>
+    <div id="mlp-model"><div class="empty" data-i18n="ml.model.empty">尚未載入</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 data-i18n="ml.xai.title">可解釋分析（XAI）</h2>
+        <p class="sub" data-i18n="ml.xai.sub">輸入序列＋菌種：預測 MIC、逐殘基 SHAP 歸因（哪個位置主導活性）、反事實突變建議（下一步改哪些殘基可更強）。</p></div>
+    </div>
+    <div class="filters">
+      <label class="fld grow"><span data-i18n="ml.xai.seq">序列</span>
+        <input type="search" id="xai-seq" placeholder="例：KKKKRRKKKK" style="width:240px" value="KKKKRRKKKK"></label>
+      <label class="fld"><span data-i18n="ml.org">菌種</span>
+        <select id="xai-org">
+          <option selected value="SA">SA</option><option value="EC">EC</option>
+          <option value="PA">PA</option><option value="NTM">NTM</option><option value="MTB">MTB</option>
+        </select></label>
+      <button class="btn primary" id="btn-xai" data-i18n="ml.xai.run">分析</button>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 class="sub" data-i18n="ml.xai.pred">預測</h3>
+        <div id="xai-pred" class="ml-pred">—</div>
+        <h3 class="sub" data-i18n="ml.xai.res">逐殘基歸因（SHAP，負＝提升活性）</h3>
+        <div id="xai-residues"><div class="empty" data-i18n="chart.empty">尚未分析</div></div>
+      </div>
+      <div>
+        <h3 class="sub" data-i18n="ml.xai.mut">反事實突變建議（depth 2）</h3>
+        <div id="xai-mutate"><div class="empty" data-i18n="chart.empty">尚未分析</div></div>
+        <h3 class="sub" data-i18n="ml.global.title">全局特徵重要性（SHAP 摘要）</h3>
+        <div id="xai-global"><div class="empty" data-i18n="chart.empty">—</div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= 04 計畫 ================= -->
+<section class="panel" id="tab-plan">
+  <div class="card">
+    <div class="card-head"><div><h2 data-i18n="plan.goal.title">系統建置目標</h2>
+      <p class="sub" data-i18n="plan.goal.sub">把散落於多個 CSV 的原始活性資料，轉成可查詢、可視化、可追溯的資料平台。</p></div></div>
+    <ul class="goal-list">
+      <li data-i18n-html="plan.goal.1"></li>
+      <li data-i18n-html="plan.goal.2"></li>
+      <li data-i18n-html="plan.goal.3"></li>
+      <li data-i18n-html="plan.goal.4"></li>
+    </ul>
+  </div>
+
+  <div class="grid-3">
+    <div class="card phase">
+      <div class="phase-no" data-i18n="plan.p1.no">第一階段</div>
+      <h2 data-i18n="plan.p1.title">資料整合與標準化</h2>
+      <ul>
+        <li data-i18n="plan.p1.1"></li>
+        <li data-i18n="plan.p1.2"></li>
+        <li data-i18n="plan.p1.3"></li>
+        <li data-i18n="plan.p1.4"></li>
+        <li data-i18n="plan.p1.5"></li>
+      </ul>
+      <div class="phase-state done" data-i18n="plan.state.done">已完成</div>
+    </div>
+    <div class="card phase">
+      <div class="phase-no" data-i18n="plan.p2.no">第二階段</div>
+      <h2 data-i18n="plan.p2.title">動態視覺化與查詢</h2>
+      <ul>
+        <li data-i18n="plan.p2.1"></li>
+        <li data-i18n="plan.p2.2"></li>
+        <li data-i18n="plan.p2.3"></li>
+        <li data-i18n="plan.p2.4"></li>
+        <li data-i18n="plan.p2.5"></li>
+      </ul>
+      <div class="phase-state done" data-i18n="plan.state.done">已完成</div>
+    </div>
+    <div class="card phase">
+      <div class="phase-no" data-i18n="plan.p3.no">第三階段</div>
+      <h2 data-i18n="plan.p3.title">進階生物資訊分析</h2>
+      <ul>
+        <li data-i18n="plan.p3.1"></li>
+        <li data-i18n="plan.p3.2"></li>
+        <li data-i18n="plan.p3.3"></li>
+        <li data-i18n="plan.p3.4"></li>
+        <li data-i18n="plan.p3.5"></li>
+      </ul>
+      <div class="phase-state wip" data-i18n="plan.state.wip">進行中</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="plan.arch.title">技術架構</h2></div>
+      <div class="arch">
+        <div class="arch-row" data-i18n-html="plan.arch.1"></div>
+        <div class="arch-row" data-i18n-html="plan.arch.2"></div>
+        <div class="arch-row" data-i18n-html="plan.arch.3"></div>
+        <div class="arch-row" data-i18n-html="plan.arch.4"></div>
+        <div class="arch-row" data-i18n-html="plan.arch.5"></div>
+      </div>
+      <p class="note" data-i18n="plan.arch.note"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2 data-i18n="plan.flow.title">資料流</h2></div>
+      <div class="flow">
+        <div class="fnode" data-i18n-html="plan.flow.1"></div>
+        <div class="farrow">↓</div>
+        <div class="fnode" data-i18n-html="plan.flow.2"></div>
+        <div class="farrow">↓</div>
+        <div class="fnode" data-i18n-html="plan.flow.3"></div>
+        <div class="farrow">↓</div>
+        <div class="fnode" data-i18n-html="plan.flow.4"></div>
+        <div class="farrow">↓</div>
+        <div class="fnode accent" data-i18n-html="plan.flow.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <div class="card-head"><div><h2 data-i18n="plan.rules.title">活性判讀原則（重要）</h2></div></div>
+    <ul class="rules">
+      <li data-i18n-html="plan.rules.1"></li>
+      <li data-i18n-html="plan.rules.2"></li>
+      <li data-i18n-html="plan.rules.3"></li>
+      <li data-i18n-html="plan.rules.4"></li>
+      <li data-i18n-html="plan.rules.5"></li>
+      <li data-i18n-html="plan.rules.6"></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h2 data-i18n="plan.files.title">已匯入資料來源檔案</h2>
+      <p class="sub" id="files-sub">—</p></div></div>
+    <div id="files-table" class="tablewrap"></div>
+  </div>
+
+</section>
+
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- 比較模式視窗（v1.6）：並排比較 / 活性熱力圖 -->
+<div class="modal" id="cmp-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="cmp-title"></h2>
+      <div class="seg" id="cmp-viewtoggle">
+        <button data-v="table" data-i18n="cmp.view.table">並排比較</button>
+        <button data-v="heat" data-i18n="cmp.view.heat">活性熱力圖</button>
+      </div>
+      <button class="btn ghost xs" id="cmp-close" data-i18n-title="cmp.close" title="關閉">✕</button>
+    </div>
+    <div class="modal-body" id="cmp-body"></div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
